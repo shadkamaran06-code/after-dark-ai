@@ -23,6 +23,7 @@ jobs:
         run: |
           mkdir -p output
           blender --background --python blender/generate_scene.py
+          ffmpeg -y -framerate 12 -i output/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -movflags +faststart output/after_dark_episode.mp4
 
       - name: Verify MP4
         run: |
