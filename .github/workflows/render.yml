@@ -14,16 +14,26 @@ jobs:
       - name: Check out project
         uses: actions/checkout@v4
 
-      - name: Install Blender and FFmpeg
+      - name: Install Blender, FFmpeg and offline voice
         run: |
           sudo apt-get update
-          sudo apt-get install -y blender ffmpeg libegl1 libgl1 libxrender1 libxi6 libxfixes3 libxkbcommon0 libsm6
+          sudo apt-get install -y blender ffmpeg espeak-ng libegl1 libgl1 libxrender1 libxi6 libxfixes3 libxkbcommon0 libsm6
 
-      - name: Render video
+      - name: Render 3D animation
         run: |
           mkdir -p output
           blender --background --python blender/generate_scene.py
-          ffmpeg -y -framerate 12 -i output/frame_%04d.png -c:v libx264 -pix_fmt yuv420p -movflags +faststart output/after_dark_episode.mp4
+
+      - name: Generate narration
+        run: |
+          espeak-ng -v en-us -s 145 -p 38 -w output/narration.wav "At 2 AM, I found a door at the end of the corridor. It was locked from my side. Then someone inside whispered, you are standing in the wrong room."
+
+      - name: Combine video and narration
+        run: |
+          ffmpeg -y -framerate 12 -i output/frame_%04d.png -i output/narration.wav \
+            -map 0:v:0 -map 1:a:0 -c:v libx264 -preset veryfast -crf 24 \
+            -pix_fmt yuv420p -c:a aac -b:a 128k -shortest -movflags +faststart \
+            output/after_dark_episode.mp4
 
       - name: Verify MP4
         run: |
