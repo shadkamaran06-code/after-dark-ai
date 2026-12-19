@@ -1,23 +1,37 @@
 # AFTER DARK AI
 
-A zero-cost starter for generating short, blocky 3D horror clips with Blender on GitHub Actions.
+A zero-cost-first prototype that renders original blocky 3D horror shorts in the cloud. Your Windows PC can stay off while GitHub Actions renders.
 
-## What this first version does
-- Renders one original, simple Roblox-inspired horror corridor animation.
-- Uses Blender and FFmpeg on a GitHub-hosted runner; your laptop does not need to stay on.
-- Uploads the MP4 as a workflow artifact for download.
+## Current prototype
 
-## Important limits
-- This is procedural 3D animation, not text-to-video diffusion.
-- This starter is manual-run only. It does not publish to TikTok, YouTube, or Instagram.
-- The first run is a test render. GitHub-hosted CPU rendering may be slow, and free runner availability/quotas are controlled by GitHub.
-- Do not add passwords, API keys, or social-media tokens to source files. If publishing is added later, credentials must go in GitHub Actions Secrets.
-- No paid services are configured. Do not enable billing or paid add-ons.
+- Blender creates a dark 3D corridor and a distant watcher.
+- eSpeak NG generates a spoken horror narration without a paid voice API.
+- FFmpeg combines the animation and voice into a vertical MP4.
+- GitHub Actions stores the finished MP4 as a downloadable artifact.
 
-## Run it
-1. Open the **Actions** tab in this repository.
+This is procedural animation, not full text-to-video AI. The first target is one working short; quality and output volume come after a successful test.
+
+## Run the first video
+
+1. Open the **Actions** tab.
 2. Select **Render a horror short**.
 3. Click **Run workflow**.
-4. Open the completed run and download the `after-dark-video` artifact.
+4. Wait for the run to finish.
+5. Open the run, then download **after-dark-video** under Artifacts.
 
-The workflow currently renders a short low-resolution preview to test the pipeline before increasing quality or adding automation.
+## Cost and platform limits
+
+- No paid APIs, subscriptions, rented servers, or billing are configured in this repository.
+- GitHub-hosted runners have usage quotas and availability rules. This workflow is manual-run only for now; we will not schedule repeated jobs until the first render is verified.
+- Google AI Plus gives access to Gemini/Flow features in Google's apps, but it does not automatically include Gemini API credits or API access for this code.
+- TikTok, Instagram, and YouTube auto-publishing are not enabled. Each requires platform-specific authorization and eligibility. Never place passwords or tokens in source code.
+- Revenue is not guaranteed. Monetization depends on original content, audience response, and each platform's eligibility rules.
+
+## Next milestones
+
+1. Verify the first MP4 and fix any render errors.
+2. Improve the story, camera work, captions, sound design, and character animation.
+3. Add a secure YouTube upload after you explicitly authorize it.
+4. Evaluate TikTok and Instagram publishing separately.
+
+**Project:** AFTER DARK AI
