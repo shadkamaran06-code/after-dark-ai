@@ -32,7 +32,7 @@ jobs:
 
       - name: Generate narration audio
         run: |
-          espeak-ng -v en-us -s 145 -p 38 -f output/narration.txt -w output/narration.wav
+          espeak-ng -v en-us -s 160 -p 38 -f output/narration.txt -w output/narration.wav
 
       - name: Combine video and narration
         run: |
