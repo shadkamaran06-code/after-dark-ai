@@ -21,7 +21,7 @@ jobs:
 
       - name: Generate original episode with Gemini
         env:
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_API_KEY: \${{ secrets.GEMINI_API_KEY }}
         run: |
           python3 scripts/generate_episode.py
 
@@ -36,7 +36,7 @@ jobs:
 
       - name: Combine video and narration
         run: |
-          ffmpeg -y -framerate 12 -i output/frame_%04d.png -i output/narration.wav \
+          ffmpeg -y -framerate 15 -start_number 1 -i output/frame_%04d.png -i output/narration.wav \
             -map 0:v:0 -map 1:a:0 -c:v libx264 -preset veryfast -crf 24 \
             -pix_fmt yuv420p -c:a aac -b:a 128k -shortest -movflags +faststart \
             output/after_dark_episode.mp4
