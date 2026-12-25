@@ -72,7 +72,7 @@ bpy.ops.object.light_add(type="POINT", location=(0, 15.5, 2.6))
 bpy.context.object.data.energy = 35
 bpy.context.object.data.color = (1.0, 0.015, 0.005)
 
-# Slow camera push-in over a 40-second episode.
+# Slow camera push-in over a 45-second episode.
 bpy.ops.object.camera_add(location=(0, -8, 1.65))
 camera = bpy.context.object
 camera.rotation_euler = (math.radians(90), 0, 0)
@@ -80,11 +80,11 @@ scene.camera = camera
 camera.data.lens = 30
 camera.keyframe_insert(data_path="location", frame=1)
 camera.location.y = -5.3
-camera.keyframe_insert(data_path="location", frame=600)
+camera.keyframe_insert(data_path="location", frame=675)
 
-# 40 seconds at 15 FPS. Keep the preview resolution modest for cloud runners.
+# 45 seconds at 15 FPS. Keep the preview resolution modest for cloud runners.
 scene.frame_start = 1
-scene.frame_end = 600
+scene.frame_end = 675
 scene.render.fps = 15
 scene.render.resolution_x = 360
 scene.render.resolution_y = 640
