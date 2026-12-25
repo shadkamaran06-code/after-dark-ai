@@ -48,7 +48,7 @@ ffmpeg -y -framerate 12 -i output/frame_%04d.png -i output/narration.wav \
   output/after_dark_episode.mp4
 ~~~
 
-The current Blender scene renders a low-resolution 360×640, 12 FPS preview. This is a starting point for testing, not final quality.
+The current Blender scene renders a low-resolution 360×640, 15 FPS preview. This is a starting point for testing, not final quality.
 
 ## Run tests
 
